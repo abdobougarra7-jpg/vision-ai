@@ -3,204 +3,220 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VISION-AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial}
-header{text-align:center;padding:30px 15px;background:linear-gradient(130deg,#151c45,#51227c)}
-.logo{font-size:32px;font-weight:bold;color:#c4a5ff}
-header p{color:#ddd}
-main{max-width:700px;margin:auto;padding:15px}
-.card{background:#131c2e;border:1px solid #303b57;border-radius:16px;padding:19px;margin:18px 0}
-h2{color:#c4a5fd}
-label{display:block;margin:16px 0 8px}
-textarea,select,input{
-width:100%;padding:13px;border-radius:9px;
-background:#080f20;color:white;border:1px solid #46516e;
-font-size:15px
-}
-textarea{min-height:130px;resize:vertical}
-button{width:100%;padding:14px;margin-top:15px;border:0;
-border-radius:10px;background:linear-gradient(90deg,#703be0,#a64de8);
-color:white;font-size:16px;font-weight:bold}
-.scene{background:#0a1223;border:1px solid #46516e;border-radius:12px;padding:15px;margin:13px 0}
-.scene h3{color:#c4a5fd}
-.scene p{line-height:1.8;white-space:pre-wrap}
-.small{font-size:13px;color:#aab5ce;line-height:1.8}
-#results{display:none}
-footer{text-align:center;padding:25px;color:#8290aa}
+body{margin:0;background:#10121b;color:#fff;font-family:Arial,sans-serif;padding:18px}
+main{max-width:760px;margin:auto}
+h1{text-align:center;color:#8b7cff}
+p{color:#c5c5d2;line-height:1.8}
+.box{background:#1c2030;padding:16px;border-radius:14px;margin:14px 0}
+label{display:block;margin:12px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #41465d;border-radius:9px;background:#111522;color:white;font-size:15px}
+textarea{min-height:150px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px;background:#7665ed;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin-top:12px;width:100%}
+button.secondary{background:#34394d}
+.scene{background:#202538;border:1px solid #454b66;padding:14px;border-radius:12px;margin:14px 0}
+.scene h3{color:#a99cff;margin-top:0}
+.scene p{white-space:pre-wrap}
+.small{font-size:13px;color:#aeb2c5}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">✦ VISION-AI</div>
-<h1>حوّل قصتك إلى عالم سينمائي</h1>
-<p>من الفكرة إلى المشاهد السينمائية</p>
-</header>
-
 <main>
+<h1>VISION-AI 🎬</h1>
+<p style="text-align:center">حوّل قصتك إلى مشاهد سينمائية جاهزة لصناعة الفيديو</p>
 
-<section class="card">
-<h2>🎬 إنشاء مشروع جديد</h2>
-
+<div class="box">
 <label>عنوان القصة</label>
-<input id="title" placeholder="مثلاً: الحقيبة الغامضة">
+<input id="title" placeholder="اكتب عنوان القصة">
 
-<label>اكتب قصتك كاملة</label>
-<textarea id="story" placeholder="اكتب قصتك هنا..."></textarea>
+<label>القصة كاملة</label>
+<textarea id="story" placeholder="الصق قصتك هنا..."></textarea>
 
-<label>النمط البصري</label>
-<select id="style">
-<option>سينمائي واقعي</option>
-<option>كرتوني ثلاثي الأبعاد</option>
-<option>رعب وغموض</option>
-<option>خيال علمي</option>
-<option>وثائقي</option>
-</select>
-
-<label>مدة الفيديو</label>
-<select id="duration">
-<option value="2">دقيقتان</option>
-<option value="3" selected>3 دقائق</option>
-<option value="5">5 دقائق</option>
-<option value="10">10 دقائق</option>
-</select>
+<label>وصف الشخصية الرئيسية</label>
+<input id="character" placeholder="مثلاً: شاب جزائري، شعر أسود، ملابس بسيطة">
 
 <label>عدد المشاهد</label>
 <select id="count">
-<option value="10">10 مشاهد</option>
-<option value="15" selected>15 مشهداً</option>
-<option value="20">20 مشهداً</option>
-<option value="30">30 مشهداً</option>
+<option>5</option>
+<option>10</option>
+<option selected>15</option>
+<option>20</option>
+<option>30</option>
+<option>40</option>
+</select>
+
+<label>نوع الفيديو</label>
+<select id="style">
+<option>واقعي سينمائي</option>
+<option>أنمي</option>
+<option>كرتون ثلاثي الأبعاد</option>
+<option>واقعي درامي</option>
 </select>
 
 <label>أبعاد الفيديو</label>
 <select id="ratio">
 <option>16:9 أفقي لليوتيوب</option>
-<option>9:16 عمودي للهاتف</option>
+<option>9:16 عمودي</option>
+<option>1:1 مربع</option>
 </select>
 
-<button onclick="createScenes()">✨ تقسيم القصة إلى مشاهد</button>
-</section>
+<button onclick="generate()">🎬 تقسيم القصة إلى مشاهد</button>
+</div>
 
-<section class="card" id="results">
-<h2>🎥 مشاهد قصتك</h2>
-<p class="small" id="info"></p>
-<div id="sceneList"></div>
-<button onclick="copyAll()">📋 نسخ جميع المشاهد</button>
-</section>
-
-<section class="card">
-<h2>💡 مميزات VISION-AI</h2>
-<p class="small">
-تقسيم القصة إلى مشاهد، إعداد أوصاف سينمائية،
-اختيار مدة الفيديو، وتجهيز النصوص لأدوات توليد الفيديو.
-</p>
-</section>
-
+<div id="result"></div>
 </main>
 
-<footer>VISION-AI © 2026</footer>
-
 <script>
-let finalText="";
+let scenes = [];
 
-function createScenes(){
-const story=document.getElementById("story").value.trim();
-if(!story){
-alert("اكتب قصتك أولاً");
-return;
+const shots = [
+"لقطة افتتاحية واسعة تُظهر المكان والبيئة المحيطة بالشخصيات",
+"لقطة متوسطة تُظهر الشخصية الرئيسية وهي تدخل المكان",
+"لقطة قريبة على وجه الشخصية لإظهار مشاعرها",
+"لقطة جانبية تُظهر الشخصية وهي تقوم بالفعل المذكور في القصة",
+"لقطة تفصيلية على اليدين أو الشيء المهم في الحدث",
+"لقطة تتبع سينمائية للشخصية أثناء الحركة",
+"لقطة واسعة تُظهر العلاقة بين الشخصية والمكان",
+"لقطة قريبة تُبرز رد فعل الشخصية عند حدوث الحدث",
+"لقطة من زاوية منخفضة لإظهار التوتر والدراما",
+"لقطة من خلف الشخصية تكشف ما تراه أمامها",
+"لقطة ثابتة تركز على الشيء الذي غيّر مجرى الأحداث",
+"لقطة متحركة ببطء تُظهر لحظة اكتشاف أو مفاجأة",
+"لقطة قريبة جداً على تعابير الوجه",
+"لقطة واسعة تُظهر نتيجة ما حدث",
+"لقطة ختامية سينمائية تترك إحساساً بالتشويق"
+];
+
+function splitStory(text, count){
+  let parts = text
+    .replace(/\r/g," ")
+    .split(/(?<=[.!؟?؛])\s+|[\n،,]+/)
+    .map(x=>x.trim())
+    .filter(x=>x.length>0);
+
+  if(parts.length < count){
+    parts = text.split(/\s+/).filter(Boolean);
+  }
+
+  let result=[];
+  let totalWords=parts.reduce((n,p)=>n+p.split(/\s+/).length,0);
+  let target=Math.max(1,Math.ceil(totalWords/count));
+  let current=[];
+
+  for(let part of parts){
+    current.push(part);
+    let words=current.join(" ").split(/\s+/).length;
+    if(words>=target && result.length<count-1){
+      result.push(current.join(" "));
+      current=[];
+    }
+  }
+
+  if(current.length) result.push(current.join(" "));
+
+  while(result.length>count){
+    let last=result.pop();
+    result[result.length-1]+=" "+last;
+  }
+
+  return result;
 }
 
-const title=document.getElementById("title").value.trim() || "قصة جديدة";
-const style=document.getElementById("style").value;
-const duration=Number(document.getElementById("duration").value);
-const count=Number(document.getElementById("count").value);
-const ratio=document.getElementById("ratio").value;
+function generate(){
+  const story=document.getElementById("story").value.trim();
+  const title=document.getElementById("title").value.trim() || "قصة جديدة";
+  const character=document.getElementById("character").value.trim() ||
+    "نفس الشخصية الرئيسية في جميع المشاهد، مع الحفاظ على نفس الوجه والملابس والمظهر";
+  const count=Number(document.getElementById("count").value);
+  const style=document.getElementById("style").value;
+  const ratio=document.getElementById("ratio").value;
 
-const sentences=story
-.replace(/\n+/g," ")
-.split(/(?<=[.!؟?])\s+|،\s+/)
-.map(x=>x.trim())
-.filter(Boolean);
+  if(!story){
+    alert("من فضلك الصق القصة أولاً");
+    return;
+  }
 
-let parts=[];
-for(let i=0;i<count;i++){
-let start=Math.floor(i*sentences.length/count);
-let end=Math.floor((i+1)*sentences.length/count);
-let part=sentences.slice(start,end).join("، ");
-if(!part) part=story;
-parts.push(part);
+  const pieces=splitStory(story,count);
+  scenes=[];
+
+  for(let i=0;i<count;i++){
+    const event=pieces[i] || "لقطة انتقالية مرتبطة بتطور الأحداث السابقة";
+    const shot=shots[i % shots.length];
+
+    const prompt=
+`المشهد ${i+1} من قصة: ${title}
+
+الحدث في هذا المشهد:
+${event}
+
+وصف الصورة:
+${shot}.
+${character}.
+أسلوب الصورة: ${style}.
+الأبعاد: ${ratio}.
+إضاءة سينمائية، تفاصيل واضحة، تكوين احترافي، بيئة جزائرية مناسبة لأحداث القصة.
+حافظ على استمرارية الشخصية ومظهرها بين جميع المشاهد.
+لا تضف كتابة أو ترجمة داخل الصورة.
+
+حركة الكاميرا:
+حركة سينمائية مناسبة للحدث، مع حركة طبيعية وهادئة للشخصيات.`;
+
+    scenes.push(prompt);
+  }
+
+  showScenes();
 }
 
-const list=document.getElementById("sceneList");
-list.innerHTML="";
-finalText="VISION-AI\n"+title+"\n\n";
+function showScenes(){
+  const result=document.getElementById("result");
+  result.innerHTML="<h2>🎥 المشاهد الناتجة ("+scenes.length+")</h2>";
 
-parts.forEach((part,i)=>{
-const number=i+1;
-const prompt=
-`المشهد ${number} من ${count}
-القصة: ${title}
+  const allButton=document.createElement("button");
+  allButton.textContent="📋 نسخ جميع المشاهد";
+  allButton.onclick=()=>copyText(scenes.join("\n\n----------------\n\n"));
+  result.appendChild(allButton);
 
-الأحداث:
-${part}
+  scenes.forEach((scene,i)=>{
+    const card=document.createElement("div");
+    card.className="scene";
 
-النمط: ${style}
-الأبعاد: ${ratio}
-المدة التقريبية للمشهد: ${Math.round(duration*60/count)} ثانية.
+    const heading=document.createElement("h3");
+    heading.textContent="المشهد "+(i+1);
 
-التوجيه السينمائي:
-- مشهد سينمائي متناسق مع القصة.
-- حركة كاميرا احترافية.
-- إضاءة واقعية وتفاصيل دقيقة.
-- الحفاظ على ثبات الشخصيات والملابس.
-- عدم إضافة كتابة أو ترجمة داخل الصورة.
-- انتقال طبيعي إلى المشهد التالي.
+    const content=document.createElement("p");
+    content.textContent=scene;
 
-جودة بصرية عالية 4K.`;
+    const button=document.createElement("button");
+    button.className="secondary";
+    button.textContent="نسخ هذا المشهد";
+    button.onclick=()=>copyText(scene);
 
-finalText+=prompt+"\n\n--------------------\n\n";
-
-const div=document.createElement("div");
-div.className="scene";
-
-const h=document.createElement("h3");
-h.textContent="🎬 المشهد "+number;
-
-const p=document.createElement("p");
-p.textContent=prompt;
-
-const btn=document.createElement("button");
-btn.textContent="نسخ هذا المشهد";
-btn.onclick=()=>copyText(prompt);
-
-div.append(h,p,btn);
-list.appendChild(div);
-});
-
-document.getElementById("info").textContent=
-"القصة: "+title+" | عدد المشاهد: "+count+
-" | المدة الإجمالية المستهدفة: "+duration+" دقائق";
-
-document.getElementById("results").style.display="block";
-document.getElementById("results").scrollIntoView({behavior:"smooth"});
+    card.append(heading,content,button);
+    result.appendChild(card);
+  });
 }
 
 function copyText(text){
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(text)
-.then(()=>alert("تم النسخ بنجاح"))
-.catch(()=>alert("تعذر النسخ، حاول تحديد النص يدوياً"));
-}else{
-alert("حدد النص وانسخه يدوياً");
-}
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(()=>alert("تم نسخ النص بنجاح ✅"))
+      .catch(()=>fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
 }
 
-function copyAll(){
-copyText(finalText);
+function fallbackCopy(text){
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("تم نسخ النص ✅");
 }
 </script>
 </body>
